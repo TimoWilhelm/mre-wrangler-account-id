@@ -1,0 +1,16 @@
+{
+  "name": "mre-wrangler-account-id",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "concurrently --kill-others \"npm run dev --workspace worker-1\" \"wait-on tcp:9229 && npm run dev --workspace worker-2\"",
+    "dev-with-account-id": "concurrently --kill-others \"npm run dev-with-account-id --workspace worker-1\" \"wait-on tcp:9229 && npm run dev-with-account-id --workspace worker-2\""
+  },
+  "workspaces": [
+    "worker-1",
+    "worker-2"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.3"
+  }
+}
